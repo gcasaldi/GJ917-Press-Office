@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gcasaldi.github.io/GJ917-Press-Office/sitemap.xml

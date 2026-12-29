@@ -92,6 +92,27 @@
         });
       }).catch(()=>{});
   }
+
+  // Verified public release checksum: copy exact text, never claim success before clipboard resolves.
+  document.querySelectorAll('[data-copy-target]').forEach(button => button.addEventListener('click', async () => {
+    const target = document.getElementById(button.dataset.copyTarget);
+    const status = document.getElementById('copy-status');
+    if (!target || !status) return;
+    try {
+      if (!navigator.clipboard || !navigator.clipboard.writeText) throw Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(target.textContent.trim());
+      status.textContent = lang === 'it' ? 'SHA-256 copiato.' : 'SHA-256 copied.';
+    } catch {
+      const selection = window.getSelection();
+      if (selection) {
+        const range = document.createRange();
+        range.selectNodeContents(target);
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+      status.textContent = lang === 'it' ? 'Checksum selezionato: copia manualmente.' : 'Checksum selected: copy manually.';
+    }
+  }));
   document.querySelectorAll('.share-project').forEach(b=>b.addEventListener('click',async()=>{
     const url=new URL('research.html',location.href);
     url.hash='project-'+b.dataset.project;
